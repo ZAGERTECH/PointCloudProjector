@@ -15,28 +15,15 @@
 git clone https://github.com/ZAGERTECH/PointCloudProjector.git
 ~~~
 
-(2)将最新release中的depends解压到目录：./depends
-
-解压后参考目录如下：
-
-~~~cmd
-C:\Users\sbhinx\Desktop\projector\PointCloudProjector\depends>dir
- 驱动器 C 中的卷是 Windows
- 卷的序列号是 2A47-A95A
-
- C:\Users\sbhinx\Desktop\projector\PointCloudProjector\depends 的目录
-
-2026/04/12  21:12    <DIR>          .
-2026/04/12  16:03    <DIR>          ..
-2026/04/12  15:21                 0 .keep
-2026/04/12  15:39    <DIR>          eigen-3.3.8
-2026/04/12  15:39    <DIR>          nlohmann
-2026/04/12  15:39    <DIR>          opencv
-2026/04/12  15:39    <DIR>          rs_driver
-2026/04/12  15:39    <DIR>          WpdPack_4_1_2
-               1 个文件              0 字节
-               7 个目录 117,584,355,328 可用字节
-
+(2)将最新release中的depends解压到目录：./depends，目录结构应至少如下：
+~~~text
+./depends/
+├── .keep
+├── eigen-3.3.8/
+├── nlohmann/
+├── opencv/
+├── rs_driver/
+└── WpdPack_4_1_2/
 ~~~
 (3)编译即可
 
