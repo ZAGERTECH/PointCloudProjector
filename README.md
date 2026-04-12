@@ -6,16 +6,19 @@
 
 (2)按下图所示修改CalibResult.csv，将标定结果填入该文件中。
 
-<img width="1254" height="318" alt="de093c7d53ba45eeea0bb37068aba5e2" src="https://github.com/user-attachments/assets/190685db-b380-410d-9e92-5b33ef44bb51" />
+![caf94715ecc2740d3ad67c116956bdd7](https://github.com/user-attachments/assets/00b2d69f-71d2-4624-968e-583d2738bc08)
 
 ### 2 拉取工程进行调试(Developer)
 
 (1)拉取此仓库
 ~~~cmd
-git clone https://github.com/Sbhinx/cam_lidar_distance_cpp.git
+git clone https://github.com/ZAGERTECH/PointCloudProjector.git
 ~~~
 
 (2)将最新release中的depends解压到目录：./depends
+
+解压后参考目录如下：
+
 ~~~cmd
 C:\Users\sbhinx\Desktop\projector\PointCloudProjector\depends>dir
  驱动器 C 中的卷是 Windows
