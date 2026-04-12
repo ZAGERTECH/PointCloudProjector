@@ -2,7 +2,7 @@
 
 ### 1 使用Release软件验证标定结果(Common User)
 
-(1)根据雷达型号下载发布版软件。
+(1)根据雷达型号下载发布版软件[Releases · ZAGERTECH/PointCloudProjector](https://github.com/ZAGERTECH/PointCloudProjector/releases)。
 
 (2)按下图所示修改CalibResult.csv，将标定结果填入该文件中。
 
