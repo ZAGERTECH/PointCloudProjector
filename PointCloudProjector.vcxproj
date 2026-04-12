@@ -132,13 +132,19 @@
   <ItemGroup>
     <ClCompile Include="CameraCV.cpp" />
     <ClCompile Include="PointCloudProjector.cpp" />
+    <ClCompile Include="ReadCSV.cpp" />
     <ClCompile Include="RSLidar.cpp" />
     <ClCompile Include="Tools.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CameraCV.h" />
+    <ClInclude Include="rapidcsv.h" />
+    <ClInclude Include="ReadCSV.h" />
     <ClInclude Include="RSLidar.h" />
     <ClInclude Include="Tools.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="CalibResult.csv" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
