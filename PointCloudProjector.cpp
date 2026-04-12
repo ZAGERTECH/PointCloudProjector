@@ -6,6 +6,7 @@
 #include <opencv2/opencv.hpp>
 #include "RSLidar.h"
 #include "CameraCV.h"
+#include "ReadCSV.h"
 
 
 // 全局变量和缓冲区（示例，实际根据你的结构调整）
@@ -80,23 +81,25 @@ void camReader(int cam_id = 0) {
 }
 
 // 点云生产者线程
-void pointCloudWorker() {
+void pointCloudWorker(const Eigen::MatrixXf& K, const Eigen::MatrixXf& lidar_to_cam) {
 	/*
 		用以读取点云数据、投射，作为生产者的角色生产点云信息
 	*/
 
+	std::cout << "K (" << K.rows() << "x" << K.cols() << "):\n" << K << std::endl;
+	std::cout << "lidar_to_cam (" << lidar_to_cam.rows() << "x" << lidar_to_cam.cols() << "):\n" << lidar_to_cam << std::endl;
 
-	//相机内参矩阵K
-	Eigen::MatrixXf K(3, 3);
-	K << 3237.70680921947, 0.0000000000000, 957.3525426928660,
-		0.0000000000000, 3225.58406105305, 412.7534067739940,
-		0.0000000000000, 0.0000000000000, 1.0000000000000;
-
-	// 雷达坐标系到相机坐标系的变换矩阵lidar_to_cam
-	Eigen::MatrixXf lidar_to_cam(3, 4); 
-	lidar_to_cam << 0.0000000000000, -1.0000000000000, 0.0000000000000, 0.00683997466209416,
-		0.0000000000000, 0.0000000000000, -1.0000000000000, -0.0806641627102437,
-		1.0000000000000, 0.0000000000000, 0.0000000000000, 0.0807125919255965;
+	// //相机内参矩阵K
+	// Eigen::MatrixXf K(3, 3);
+	// K << 3237.70680921947, 0.0000000000000, 957.3525426928660,
+	// 	0.0000000000000, 3225.58406105305, 412.7534067739940,
+	// 	0.0000000000000, 0.0000000000000, 1.0000000000000;
+	//
+	// // 雷达坐标系到相机坐标系的变换矩阵lidar_to_cam
+	// Eigen::MatrixXf lidar_to_cam(3, 4); 
+	// lidar_to_cam << 0.0000000000000, -1.0000000000000, 0.0000000000000, 0.00683997466209416,
+	// 	0.0000000000000, 0.0000000000000, -1.0000000000000, -0.0806641627102437,
+	// 	1.0000000000000, 0.0000000000000, 0.0000000000000, 0.0807125919255965;
 
 	//这两个参数对应标定的结果
 
@@ -236,8 +239,18 @@ void consumer() {
 }
 
 int main() {
-    std::thread lidar_thread(pointCloudWorker);
-	std::thread cam_thread(camReader, 0); //注意摄像头ID需要根据实际情况调整
+	Eigen::MatrixXf K(3, 3);
+	Eigen::MatrixXf lidar_to_cam(3, 4);
+	int CamId;
+	if (readCSVToEigen("CalibResult.csv", K, lidar_to_cam, CamId) == false) {
+		std::cout << "Error in CSV file" << std::endl;
+		return 1;
+	}
+	else {
+		std::cout << "Read CSV file successful" << std::endl;
+	}
+    std::thread lidar_thread(pointCloudWorker, K, lidar_to_cam);
+	std::thread cam_thread(camReader, CamId); //注意摄像头ID需要根据实际情况调整
     std::thread consumer_thread(consumer);
 
     lidar_thread.join();
